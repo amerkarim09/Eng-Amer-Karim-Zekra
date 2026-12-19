@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — ذكرى | حبل صور على بلكونة</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+  :root{--bg:#0f1418;--panel:#161e23;--line:#2a3841;--sun:#f2c14e;--ink:#eef4f6;--dim:#9db0b9}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0f1418;color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#121a1ff2;position:sticky;top:0;z-index:9;flex-wrap:wrap}
+  header h1{margin:0;font-size:18px}
+  header .sub{font-size:12px;color:var(--dim)}
+  nav a{color:var(--sun);text-decoration:none;margin-inline-start:14px;font-size:14px;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav a:hover,nav a:focus{border-color:var(--sun)}
+  main{max-width:1100px;margin:0 auto;padding:14px}
+  section{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  section h2{margin:0 0 12px;font-size:16px;color:var(--sun)}
+  #stage{padding:0;overflow:hidden;background:#0a0f12}
+  canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  canvas.grabbing{cursor:grabbing}
+  .hud{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#121a1f}
+  .chip{font-size:13px;padding:6px 10px;border:1px solid #2f4049;border-radius:999px;background:#18232a}
+  .chip b{color:var(--sun)}
+  .row{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:#121a1f;flex-wrap:wrap;align-items:center}
+  input[type=text],input[type=date]{padding:10px 12px;border-radius:10px;border:1px solid #2f4049;background:#18232a;color:var(--ink);font:15px inherit}
+  input[type=text]{flex:1;min-width:180px}
+  button{font:inherit;padding:9px 16px;border-radius:10px;border:1px solid var(--sun);background:transparent;color:var(--sun);cursor:pointer}
+  button:hover{background:#1e2a31}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;font-variant-numeric:tabular-nums}
+  th{color:var(--dim);font-weight:600}
+  #logList{list-style:none;margin:0;padding:0;font-size:14px}
+  #logList li{padding:8px 0;border-bottom:1px dashed var(--line);color:#dbe6ea}
+  .hint{font-size:13px;color:var(--dim);margin:8px 0 0;line-height:1.7}
+  footer{text-align:center;color:#66798a;font-size:12px;padding:18px}
+  @media(max-width:640px){header h1{font-size:16px}nav a{margin-inline-start:8px;font-size:13px}section{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Eng Amer Karim · AK125</h1>
+    <div class="sub">ذكرى — حبل صور على بلكونة</div>
+  </div>
+  <nav>
+    <a href="#stage">البلكونة</a>
+    <a href="#table-sec">الذكريات</a>
+    <a href="#log-sec">السجل</a>
+    <a href="#about-sec">عن الموقع</a>
+  </nav>
+</header>
+<main>
+  <section id="stage">
+    <canvas id="scene" width="1040" height="600"></canvas>
+    <div class="hud">
+      <span class="chip">ذكريات: <b id="hudCount">0</b></span>
+      <span class="chip">أقدم ذكرى: <b id="hudOldest">—</b></span>
+      <span class="chip">المسحوبة: <b id="hudSel">—</b></span>
+    </div>
+    <div class="row">
+      <input id="txt" type="text" placeholder="اكتب الذكرى… (مثال: أول يوم جامعة)">
+      <input id="date" type="date" aria-label="التاريخ">
+      <button id="btnAdd">علّق الذكرى</button>
+      <button id="btnClear">امسح الحبل</button>
+    </div>
+  </section>
+
+  <section id="table-sec">
+    <h2>الذكريات</h2>
+    <table id="memTable">
+      <thead><tr><th>الذكرى</th><th>التاريخ</th><th>كام يوم عدّى</th></tr></thead>
+      <tbody><tr><td colspan="3" style="color:#7b8f9a">لسه مفيش ذكريات — اكتب واحدة وعلّقها.</td></tr></tbody>
+    </table>
+    <p class="hint">عدد الأيام محسوب من تاريخ النهاردة الحقيقي، مش رقم مخزّن. اسحب أي كارت على الحبل وهو بيتحرك مع الهوا.</p>
+  </section>
+
+  <section id="log-sec">
+    <h2>السجل</h2>
+    <ul id="logList"><li>الحبل فاضي — علّق أول ذكرى.</li></ul>
+  </section>
+
+  <section id="about-sec">
+    <h2>عن الموقع</h2>
+    <p>بلكونة في النهار: سما، سور حديد، أصص زرع، وحبل صور مشدود. كل كارت ذكرى بتعلّقه بيتعلق بمشبك، بيتحرك مع الهوا، وتقدر تسحبه على الحبل. الموقع بيحسب كام يوم عدّى على كل ذكرى من التاريخ الحقيقي.</p>
+    <p class="hint">عمل: Eng Amer Karim · AK125</p>
+  </section>
+</main>
+<footer>Eng Amer Karim · AK125 — ذكرى</footer>
+<script>
+(function(){
+  "use strict";
+  var cv=document.getElementById("scene"), ctx=cv.getContext("2d");
+  var W=cv.width, H=cv.height;
+  var S={mems:[], selected:-1, logRows:0, days:0, oldest:null};
+  var line={y:H*0.30, x1:W*0.08, x2:W*0.92};
+  var t0=performance.now(), ac=null;
+  function audio(){ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=null; } } return ac; }
+  function clipSound(){
+    var a=audio(); if(!a) return;
+    var o=a.createOscillator(), g=a.createGain();
+    o.type="triangle"; o.frequency.value=1200+Math.random()*300;
+    g.gain.value=0.03; o.connect(g); g.connect(a.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.1);
+    o.stop(a.currentTime+0.11);
+  }
+  function windSound(){
+    var a=audio(); if(!a) return;
+    var o=a.createOscillator(), g=a.createGain();
+    o.type="sine"; o.frequency.value=420;
+    g.gain.value=0.02; o.connect(g); g.connect(a.destination); o.start();
+    o.frequency.exponentialRampToValueAtTime(620,a.currentTime+0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.7);
+    o.stop(a.currentTime+0.71);
+  }
+  function drawSky(){
+    var g=ctx.createLinearGradient(0,0,0,H*0.55);
+    g.addColorStop(0,"#7fb6d9"); g.addColorStop(0.6,"#b7d6e6"); g.addColorStop(1,"#e6e2cf");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H*0.55);
+    // sun
+    var sg=ctx.createRadialGradient(W*0.82,H*0.12,10,W*0.82,H*0.12,140);
+    sg.addColorStop(0,"rgba(255,240,190,.95)"); sg.addColorStop(1,"rgba(255,240,190,0)");
+    ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(W*0.82,H*0.12,140,0,7); ctx.fill();
+    ctx.fillStyle="rgba(255,248,220,.95)"; ctx.beginPath(); ctx.arc(W*0.82,H*0.12,26,0,7); ctx.fill();
+    // clouds
+    ctx.fillStyle="rgba(255,255,255,.65)";
+    [[0.18,0.12,70],[0.32,0.18,52],[0.55,0.10,64]].forEach(function(c){
+      var cx=W*c[0], cy=H*c[1], r=c[2];
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.arc(cx+r*0.8,cy+6,r*0.7,0,7); ctx.arc(cx-r*0.8,cy+8,r*0.6,0,7); ctx.fill();
+    });
+    // distant buildings
+    ctx.fillStyle="rgba(150,170,180,.55)";
+    for(var i=0;i<9;i++){ var bw=W/9; ctx.fillRect(i*bw,H*0.42-((i*37)%50),bw-6,80); }
+  }
+  function drawBalcony(){
+    // floor
+    var g=ctx.createLinearGradient(0,H*0.62,0,H);
+    g.addColorStop(0,"#b9a98f"); g.addColorStop(1,"#7c6f5c");
+    ctx.fillStyle=g; ctx.fillRect(0,H*0.62,W,H*0.38);
+    ctx.strokeStyle="rgba(0,0,0,.12)"; ctx.lineWidth=2;
+    for(var i=0;i<8;i++){ var y=H*0.62+i*26; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    // railing
+    ctx.strokeStyle="#4b5a63"; ctx.lineWidth=6;
+    ctx.beginPath(); ctx.moveTo(0,H*0.58); ctx.lineTo(W,H*0.58); ctx.stroke();
+    ctx.lineWidth=4;
+    for(var x=20;x<W;x+=70){ ctx.beginPath(); ctx.moveTo(x,H*0.58); ctx.lineTo(x,H*0.70); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(0,H*0.70); ctx.lineTo(W,H*0.70); ctx.stroke();
+    // plant pots
+    [[W*0.10,"#8a5a3a"],[W*0.88,"#7d5a4a"]].forEach(function(p){
+      ctx.fillStyle=p[1]; ctx.beginPath(); ctx.moveTo(p[0]-26,H*0.66); ctx.lineTo(p[0]+26,H*0.66); ctx.lineTo(p[0]+18,H*0.76); ctx.lineTo(p[0]-18,H*0.76); ctx.closePath(); ctx.fill();
+      ctx.fillStyle="#4f7a45";
+      for(var l=0;l<5;l++){ ctx.beginPath(); ctx.ellipse(p[0]-16+l*8,H*0.63-((l%2)*8),10,20,0.3*(l-2),0,7); ctx.fill(); }
+    });
+  }
+  function drawLine(){
+    ctx.strokeStyle="rgba(60,70,78,.85)"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(line.x1,line.y);
+    ctx.quadraticCurveTo(W*0.5,line.y+16,line.x2,line.y); ctx.stroke();
+    ctx.fillStyle="#5b6a72";
+    ctx.fillRect(line.x1-8,line.y-10,10,18); ctx.fillRect(line.x2-2,line.y-10,10,18);
+  }
+  function cardLayout(){
+    var n=S.mems.length; if(!n) return;
+    for(var i=0;i<n;i++){
+      var m=S.mems[i];
+      if(m.x===undefined){ m.x=line.x1+40+ i*((line.x2-line.x1-80)/Math.max(1,n-1||1)); }
+      m.y=line.y+34;
+      m.w=86; m.h=64;
+    }
+  }
+  function drawCards(){
+    cardLayout();
+    var t=performance.now()/1000;
+    for(var i=0;i<S.mems.length;i++){
+      var m=S.mems[i];
+      var sway=Math.sin(t*1.6+i)*3;
+      ctx.save();
+      ctx.translate(m.x, m.y+sway);
+      // clip
+      ctx.fillStyle="#c9b48a"; ctx.fillRect(-5,-34,10,20);
+      ctx.strokeStyle="rgba(90,70,40,.7)"; ctx.lineWidth=2; ctx.strokeRect(-5,-34,10,20);
+      // card
+      ctx.shadowColor="rgba(0,0,0,.25)"; ctx.shadowBlur=10; ctx.shadowOffsetY=4;
+      ctx.fillStyle= i===S.selected ? "#fff8e6" : "#fdfbf3";
+      ctx.fillRect(-m.w/2, -14, m.w, m.h);
+      ctx.shadowColor="transparent";
+      ctx.strokeStyle="rgba(140,120,90,.5)"; ctx.lineWidth=1.5; ctx.strokeRect(-m.w/2,-14,m.w,m.h);
+      // text
+      ctx.fillStyle="#3d4a52"; ctx.direction="rtl"; ctx.textAlign="center"; ctx.font="11px 'Segoe UI',Tahoma,sans-serif";
+      var words=m.text.split(" "), l1=words.slice(0,3).join(" "), l2=words.slice(3,7).join(" ");
+      ctx.fillText(l1.slice(0,16), 0, 6);
+      if(l2) ctx.fillText(l2.slice(0,16), 0, 22);
+      ctx.direction="ltr"; ctx.fillStyle="#8a7a5e"; ctx.font="10px monospace";
+      ctx.fillText(m.days+"d", 0, 40);
+      ctx.restore();
+    }
+  }
+  function drawScene(){
+    try{
+      ctx.clearRect(0,0,W,H);
+      drawSky(); drawBalcony(); drawLine(); drawCards();
+    }catch(e){ if(window.console) console.error(e); }
+  }
+  function daysSince(d){
+    var ms=Date.now()-new Date(d+"T00:00:00").getTime();
+    return Math.max(0,Math.floor(ms/86400000));
+  }
+  function table(){
+    var tb=document.querySelector("#memTable tbody");
+    if(!S.mems.length){ tb.innerHTML='<tr><td colspan="3" style="color:#7b8f9a">لسه مفيش ذكريات — اكتب واحدة وعلّقها.</td></tr>'; return; }
+    var rows="";
+    for(var i=0;i<S.mems.length;i++){
+      var m=S.mems[i]; m.days=daysSince(m.date);
+      rows+="<tr><td>"+m.text.replace(/</g,"&lt;")+"</td><td>"+m.date+"</td><td>"+m.days+"</td></tr>";
+    }
+    tb.innerHTML=rows;
+  }
+  function hud(){
+    document.getElementById("hudCount").textContent=S.mems.length;
+    var oldest=null;
+    for(var i=0;i<S.mems.length;i++){ if(!oldest||S.mems[i].date<oldest.date) oldest=S.mems[i]; }
+    S.oldest=oldest;
+    document.getElementById("hudOldest").textContent=oldest?(oldest.text.slice(0,14)+" ("+oldest.days+" يوم)"):"—";
+    document.getElementById("hudSel").textContent=S.selected>=0?(S.mems[S.selected].text.slice(0,14)):"—";
+  }
+  function logRow(txt){
+    var ul=document.getElementById("logList");
+    if(S.logRows===0) ul.innerHTML="";
+    var li=document.createElement("li"); li.textContent=txt;
+    ul.insertBefore(li,ul.firstChild); S.logRows++;
+  }
+  function pointer(e){
+    var r=cv.getBoundingClientRect();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    var cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*(W/r.width), y:cy*(H/r.height)};
+  }
+  var dragIdx=-1;
+  function hit(p){
+    for(var i=S.mems.length-1;i>=0;i--){
+      var m=S.mems[i];
+      if(Math.abs(p.x-m.x)<m.w/2 && p.y>m.y-16 && p.y<m.y+m.h) return i;
+    }
+    return -1;
+  }
+  function down(e){
+    var p=pointer(e); dragIdx=hit(p);
+    if(dragIdx>=0){ S.selected=dragIdx; cv.classList.add("grabbing"); hud(); windSound(); }
+    if(e.cancelable) e.preventDefault();
+  }
+  function move(e){
+    if(dragIdx<0) return;
+    var p=pointer(e);
+    S.mems[dragIdx].x=Math.max(line.x1+20,Math.min(line.x2-20,p.x));
+    if(e.cancelable) e.preventDefault();
+  }
+  function up(){
+    if(dragIdx>=0){
+      var m=S.mems[dragIdx];
+      logRow("حرّكت الذكرى \""+m.text.slice(0,18)+"\" على الحبل");
+      dragIdx=-1; cv.classList.remove("grabbing");
+    }
+  }
+  cv.addEventListener("mousedown",down); window.addEventListener("mousemove",move); window.addEventListener("mouseup",up);
+  cv.addEventListener("touchstart",down,{passive:false}); cv.addEventListener("touchmove",move,{passive:false}); window.addEventListener("touchend",up);
+  document.getElementById("btnAdd").addEventListener("click",function(){
+    var t=document.getElementById("txt").value.trim();
+    var d=document.getElementById("date").value;
+    if(!t){ logRow("اكتب الذكرى الأول."); return; }
+    if(!d){ d=new Date().toISOString().slice(0,10); }
+    S.mems.push({text:t,date:d,days:daysSince(d)});
+    document.getElementById("txt").value="";
+    clipSound();
+    table(); hud();
+    logRow("علّقت ذكرى: \""+t.slice(0,20)+"\" — عدّى عليها "+daysSince(d)+" يوم");
+  });
+  document.getElementById("btnClear").addEventListener("click",function(){
+    S.mems=[]; S.selected=-1; table(); hud(); logRow("مسحت الحبل");
+  });
+  window.addEventListener("error",function(e){ if(window.console) console.error("err",e.message); });
+  window.__zekra={state:function(){
+    return {count:S.mems.length, selected:S.selected, oldest:S.oldest?S.oldest.text:null,
+            oldestDays:S.oldest?S.oldest.days:null, logRows:S.logRows,
+            tableRows:document.querySelectorAll("#memTable tbody tr").length,
+            mems:S.mems.map(function(m){ return {text:m.text, date:m.date, days:m.days}; })};
+  }};
+  function loop(){ drawScene(); requestAnimationFrame(loop); }
+  table(); hud(); loop();
+})();
+</script>
+</body>
+</html>
